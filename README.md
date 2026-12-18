@@ -44,7 +44,7 @@ As a Claude Code plugin:
 Then ask Claude to "contribute to an open-source bug the mannerly way", or call the skills directly:
 `contribute`, `policy-check`, `inbox`.
 
-As a CLI only (needs `python3` ≥ 3.9 and an authenticated [`gh`](https://cli.github.com/); no other dependencies):
+As a CLI only (needs `python3` ≥ 3.10 and an authenticated [`gh`](https://cli.github.com/); no other dependencies):
 
 ```bash
 npx github:lumpenop/mannerly policy owner/repo

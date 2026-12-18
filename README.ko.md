@@ -42,7 +42,7 @@ Claude Code 플러그인:
 
 그다음 "mannerly 방식으로 오픈소스 버그 하나 고쳐 줘"처럼 요청하거나 `contribute`, `policy-check`, `inbox` 스킬을 바로 씁니다.
 
-CLI만 쓸 때(`python3` 3.9 이상과 로그인된 [`gh`](https://cli.github.com/) 필요, 다른 의존성 없음):
+CLI만 쓸 때(`python3` 3.10 이상과 로그인된 [`gh`](https://cli.github.com/) 필요, 다른 의존성 없음):
 
 ```bash
 npx github:lumpenop/mannerly policy owner/repo
