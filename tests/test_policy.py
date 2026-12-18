@@ -71,6 +71,48 @@ class HumanSteps(unittest.TestCase):
         self.assertIn("assignment-required", rules("Comment on the issue to be assigned."))
 
 
+class FieldCases(unittest.TestCase):
+    """Generalized from rules the checker missed in real use."""
+
+    def test_community_prs_closed_automatically(self):
+        r = classify("## Bug reports\nThe team fixes bugs directly; community PRs are closed automatically.")
+        self.assertIn("no-external-prs", r.rules)
+        self.assertEqual(r.verdict, SKIP)
+
+    def test_why_not_accepting_prs_heading(self):
+        r = classify({".github/CONTRIBUTING.md": "# Why aren't we accepting PRs?\n\nWe are a small team."})
+        self.assertIn("no-external-prs", r.rules)
+        self.assertEqual(r.verdict, SKIP)
+
+    def test_accepted_issue_and_assign_command(self):
+        r = classify("Pick an issue labeled `accepted` and comment `/assign` to have it assigned to you. "
+                     "All commits need a DCO sign-off.")
+        self.assertIn("assignment-required", r.rules)
+        self.assertIn("dco", r.rules)
+        self.assertEqual(r.verdict, HUMAN)
+
+    def test_read_understood_tested_every_line(self):
+        r = classify("- [ ] I have read, understood, and tested every line of this diff myself")
+        self.assertIn("human-ack-checkbox", r.rules)
+
+    def test_agent_may_not_commit(self):
+        r = classify({"CLAUDE.md": "- Never run `git commit` or `git push`; the human makes all commits."})
+        self.assertIn("agent-no-commit", r.rules)
+        self.assertEqual(r.verdict, HUMAN)
+        self.assertIn("agent-no-commit", rules("Claude must not create git commits."))
+        self.assertIn("agent-no-commit", rules("AI agents should not commit changes themselves."))
+
+    def test_prompt_disclosure(self):
+        r = classify("## AI usage\nPaste the original prompt(s) verbatim and a public link to the conversation.")
+        self.assertIn("prompt-disclosure", r.rules)
+        self.assertEqual(r.verdict, HUMAN)
+        self.assertIn("prompt-disclosure", rules("- [ ] I included the full prompts used to generate this code"))
+        self.assertNotIn("prompt-disclosure", rules("bun run build  # includes prompts + schemas"))
+
+    def test_commit_message_rule_is_not_no_commit(self):
+        self.assertNotIn("agent-no-commit", rules("Do not commit generated files such as dist/."))
+
+
 class Notes(unittest.TestCase):
     def test_disclosure(self):
         r = classify("If you used AI tools, please disclose it in the PR description.")

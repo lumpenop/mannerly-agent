@@ -146,6 +146,17 @@ def gather_docs(repo: str | None, path: str | None, env) -> dict[str, str]:
             text = gh.file_text(repo, f, env)
         if text:
             docs[f] = text
+    if not path:
+        try:
+            names = gh._run(["api", f"repos/{repo}/contents/.github/PULL_REQUEST_TEMPLATE",
+                             "--jq", ".[].path"], env, retries=1).split()
+        except gh.GhError:
+            names = []
+        for n in names:
+            if n.lower().endswith(".md") and n not in docs:
+                text = gh.file_text(repo, n, env)
+                if text:
+                    docs[n] = text
     if path:
         tdir = Path(path) / ".github" / "PULL_REQUEST_TEMPLATE"
         if tdir.is_dir():
