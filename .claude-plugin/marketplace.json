@@ -1,9 +1,9 @@
 {
-  "name": "mannerly",
+  "name": "mannerly-agent",
   "owner": { "name": "lumpenop" },
   "plugins": [
     {
-      "name": "mannerly",
+      "name": "mannerly-agent",
       "source": "./",
       "description": "Maintainer-first AI contribution harness: policy checker, duplicate checks, test-first fixes, review inbox."
     }

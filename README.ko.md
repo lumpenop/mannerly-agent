@@ -1,10 +1,10 @@
-# mannerly
+# mannerly-agent
 
-**메인테이너 규칙을 먼저 지키는 AI 오픈소스 기여 하네스.**
+**AI 에이전트가 매너 있게 오픈소스에 기여하도록: 코드보다 프로젝트 규칙을 먼저 읽습니다.**
 
 [English](README.md)
 
-`mannerly`는 AI 에이전트로 남의 프로젝트에 실제 버그 수정을 기여할 때 쓰는 Claude Code 플러그인(스킬 3개 + 작은 CLI)입니다.
+`mannerly-agent`는 AI 에이전트로 남의 프로젝트에 실제 버그 수정을 기여할 때 쓰는 Claude Code 플러그인(스킬 3개 + 작은 CLI)입니다.
 메인테이너가 AI 금지 정책을 쓰게 만드는 원인이 되지 않는 것이 목표입니다. 코드를 쓰기 전에 누가 이미 그 이슈를 맡았는지,
 그 저장소가 에이전트에게 무엇을 허용하는지부터 확인합니다. 핵심은 **정책 검사기**입니다. `CONTRIBUTING`, `AGENTS.md`,
 `AI_POLICY`, PR 템플릿을 읽고, 근거 문장과 함께 건너뛸지 / 사람이 해야 할 단계가 있는지 / 메모(AI 사용 공개, CLA, DCO,
@@ -36,8 +36,8 @@ some-org/some-repo: needs-human  (read 3 file(s))
 Claude Code 플러그인:
 
 ```
-/plugin marketplace add lumpenop/mannerly
-/plugin install mannerly@mannerly
+/plugin marketplace add lumpenop/mannerly-agent
+/plugin install mannerly-agent@mannerly-agent
 ```
 
 그다음 "mannerly 방식으로 오픈소스 버그 하나 고쳐 줘"처럼 요청하거나 `contribute`, `policy-check`, `inbox` 스킬을 바로 씁니다.
@@ -45,9 +45,9 @@ Claude Code 플러그인:
 CLI만 쓸 때(`python3` 3.10 이상과 로그인된 [`gh`](https://cli.github.com/) 필요, 다른 의존성 없음):
 
 ```bash
-npx github:lumpenop/mannerly policy owner/repo
+npx github:lumpenop/mannerly-agent policy owner/repo
 # 또는
-git clone https://github.com/lumpenop/mannerly && ./mannerly/bin/mannerly --help
+git clone https://github.com/lumpenop/mannerly-agent && ./mannerly-agent/bin/mannerly --help
 ```
 
 ## 빠른 시작

@@ -1,10 +1,10 @@
-# mannerly
+# mannerly-agent
 
-**An AI open-source contribution harness that follows the maintainers' rules first.**
+**Your AI agent contributes to open source — with manners. It reads each project's rules before writing code.**
 
 [한국어](README.ko.md)
 
-`mannerly` is a Claude Code plugin (three skills + a small CLI) for fixing real bugs in other people's projects with an
+`mannerly-agent` is a Claude Code plugin (three skills + a small CLI) for fixing real bugs in other people's projects with an
 AI agent — without being the reason maintainers write anti-AI policies. Before any code is written it checks whether
 someone is already on the issue and what the repository allows an agent to do. Its main piece is a **policy checker**
 that reads `CONTRIBUTING`, `AGENTS.md`, `AI_POLICY` and PR templates and tells you, with the exact sentence as
@@ -37,8 +37,8 @@ some-org/some-repo: needs-human  (read 3 file(s))
 As a Claude Code plugin:
 
 ```
-/plugin marketplace add lumpenop/mannerly
-/plugin install mannerly@mannerly
+/plugin marketplace add lumpenop/mannerly-agent
+/plugin install mannerly-agent@mannerly-agent
 ```
 
 Then ask Claude to "contribute to an open-source bug the mannerly way", or call the skills directly:
@@ -47,9 +47,9 @@ Then ask Claude to "contribute to an open-source bug the mannerly way", or call 
 As a CLI only (needs `python3` ≥ 3.10 and an authenticated [`gh`](https://cli.github.com/); no other dependencies):
 
 ```bash
-npx github:lumpenop/mannerly policy owner/repo
+npx github:lumpenop/mannerly-agent policy owner/repo
 # or
-git clone https://github.com/lumpenop/mannerly && ./mannerly/bin/mannerly --help
+git clone https://github.com/lumpenop/mannerly-agent && ./mannerly-agent/bin/mannerly --help
 ```
 
 ## Quick start
