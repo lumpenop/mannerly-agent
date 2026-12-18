@@ -1,0 +1,11 @@
+{
+  "name": "mannerly",
+  "version": "0.1.0",
+  "description": "A well-mannered AI open-source contribution harness (Claude Code plugin + CLI). Requires python3 and the GitHub CLI.",
+  "bin": { "mannerly": "bin/mannerly.js" },
+  "files": ["bin/", "mannerly/*.py", "skills/", ".claude-plugin/", "docs/", "examples/"],
+  "scripts": { "test": "python3 -m unittest discover -s tests -t ." },
+  "repository": { "type": "git", "url": "git+https://github.com/lumpenop/mannerly.git" },
+  "license": "MIT",
+  "private": true
+}

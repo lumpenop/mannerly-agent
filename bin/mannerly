@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+# Run the mannerly CLI from a checkout or plugin install (needs python3 and gh).
+HERE=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+PYTHONPATH="$HERE${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m mannerly.cli "$@"

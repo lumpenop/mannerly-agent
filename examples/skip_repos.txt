@@ -1,0 +1,5 @@
+# owner/repo  reason   — repositories you decided not to contribute to with an agent.
+# `mannerly find` hides them and `mannerly precheck` reports the reason.
+# Add a line every time `mannerly policy` says skip, or a maintainer asks you not to.
+example-org/no-ai-project   AI-generated contributions are not accepted (CONTRIBUTING)
+example-org/invite-only     PRs only from invited contributors (vouch system)

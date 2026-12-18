@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+/mannerly.json
+/skip_repos.txt
+node_modules/

@@ -1,0 +1,10 @@
+{
+  "name": "mannerly",
+  "version": "0.1.0",
+  "description": "A well-mannered AI open-source contribution harness: find unclaimed bugs, read each project's rules first, test before fixing, re-check for duplicates, and keep a human responsible.",
+  "author": { "name": "lumpenop", "url": "https://github.com/lumpenop" },
+  "homepage": "https://github.com/lumpenop/mannerly",
+  "repository": "https://github.com/lumpenop/mannerly",
+  "license": "MIT",
+  "keywords": ["open-source", "contributing", "ai-policy", "github", "agents"]
+}

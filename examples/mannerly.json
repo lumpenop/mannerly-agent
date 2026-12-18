@@ -1,0 +1,14 @@
+{
+  "gh_user": "your-github-login",
+  "accounts": ["your-github-login"],
+  "search": {
+    "labels": ["bug", "good first issue", "help wanted"],
+    "languages": ["Python", "TypeScript", "Go", "Rust"],
+    "stars": [500, 100000],
+    "created_days": 14
+  },
+  "skip_repos_file": "skip_repos.txt",
+  "require_label": {
+    "example-org/example-repo": "help wanted"
+  }
+}
